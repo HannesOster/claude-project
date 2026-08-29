@@ -1,0 +1,70 @@
+<html>
+<body style="margin: 0; padding: 24px; background: #f4f4f4;">
+
+<div style="max-width: 700px; margin: 0 auto 20px auto; padding: 16px; background: #fff; border: 1px solid #ddd;">
+  <div style="font-family: Arial, sans-serif; font-size: 12px; color: #666; margin-bottom: 6px;">BETREFF</div>
+  <div style="font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; margin-bottom: 14px;">
+    Zwei, drei Sachen aus meinem Setup
+  </div>
+  <button onclick="
+    const r = document.createRange();
+    r.selectNode(document.getElementById('mail-body'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(r);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    this.textContent = 'Kopiert';
+  " style="font-family: Arial, sans-serif; font-size: 13px; padding: 8px 14px; cursor: pointer;">
+    Mail-Body kopieren
+  </button>
+</div>
+
+<div style="max-width: 700px; margin: 0 auto; padding: 24px; background: #fff; border: 1px solid #ddd;">
+
+<div id="mail-body" style="font-family: Arial, sans-serif; font-size: 14px;">
+
+<p>Hallo Toby,</p>
+
+<p>ich hab mein Setup hier gerade mal gründlich aufgeräumt und dabei ein paar Sachen gebaut oder wiederentdeckt, die im Alltag wirklich was bringen. Dachte, das interessiert dich vielleicht auch.</p>
+
+<p style="font-size: 16px;"><strong>claude &lt;projektname&gt;</strong></p>
+
+<p>Das nervigste an Claude Code war für mich immer, erst in den richtigen Ordner zu navigieren. Bei über hundert Projekten auf mehreren Wurzelverzeichnissen tippt man sich einen Wolf oder sucht erstmal, wo das Ding nochmal lag. Also hab ich mir eine kleine zsh-Funktion gebaut, die sich vor den <strong>claude</strong>-Befehl legt: du tippst nur noch den Projektnamen, sie sucht den Ordner, wechselt hin und startet die Session.</p>
+
+<p>Mit Tab-Vervollständigung, das ist eigentlich der Punkt. Du tippst <strong>claude</strong>, drückst Tab und siehst alle Projekte. Teiltreffer gehen auch, und wenn ein Name doppelt vorkommt, kommt eine Auswahl statt einer stillen Entscheidung.</p>
+
+<p>Ich hab das generisch gemacht und öffentlich gelegt, du kannst es also einfach installieren:</p>
+
+<p><a href="https://github.com/HannesOster/claude-project">github.com/HannesOster/claude-project</a></p>
+
+<p>git clone https://github.com/HannesOster/claude-project.git ~/claude-project<br>
+~/claude-project/install.sh</p>
+
+<p>Ohne Konfiguration rät es die üblichen Orte (~/Projects, ~/Sites, ~/Code und so weiter), für die meisten reicht das schon. Es sucht zwei Ebenen tief, findet also auch Projekte, die in einem Kundenordner liegen. Und es reicht alles unverändert durch, was es nicht als Projektnamen erkennt — <strong>claude --resume</strong> oder ein Prompt als Argument funktionieren also weiter wie vorher. Du verlierst nichts.</p>
+
+<p>Im README ist noch eine optionale Sache beschrieben, mit der man zwei getrennte Bereiche definieren kann, damit einem in privaten Ordnern nicht die dienstlichen Projekte vorgeschlagen werden. Brauchst du wahrscheinlich nicht, ist auch standardmäßig aus.</p>
+
+<p style="font-size: 16px;"><strong>Hammerspoon fürs Fenster-Management</strong></p>
+
+<p>Falls du deine Fenster gern in festen Rastern anordnest: Hammerspoon ist eigentlich ein Automatisierungs-Framework für macOS, das man in Lua skriptet, aber der mit Abstand häufigste Anwendungsfall ist genau das. Ich hab damit Rectangle komplett ersetzt.</p>
+
+<p>Der Unterschied zu Rectangle ist nicht der Preis — Rectangle ist selbst kostenlos und Open Source, nur die Pro-Version kostet. Der Unterschied ist, dass du es selbst schreibst und damit Dinge machen kannst, die eine fertige App nicht anbietet. Bei mir liegt zum Beispiel auf allen Bildschirmen unten genau die Höhe der Dockleiste als Luft, auch auf denen ohne Dock, damit überall dasselbe Raster entsteht. Sowas stellst du in Rectangle nicht ein, das rechnet mein Script beim Setzen jedes Fensters aus.</p>
+
+<p>Shortcuts bei mir sind Ctrl+Alt für die Anordnung und zusätzlich Cmd für den Bildschirmwechsel. Wenn du magst, schick ich dir meine Konfiguration als Startpunkt, dann musst du nicht bei null anfangen.</p>
+
+<p style="font-size: 16px;"><strong>Konfiguration in ein Git-Repo</strong></p>
+
+<p>Das Dritte ist weniger ein Tool als eine Angewohnheit, die ich mir gerade erst zugelegt habe. Meine ganzen Konfigurationsdateien — Shell, Git, die SSH-Hosts — lagen bisher einfach im Home-Verzeichnis und waren nirgends gesichert. Bei einem neuen Rechner hätte ich das alles wieder zusammensuchen müssen.</p>
+
+<p>Jetzt liegen die echten Dateien in einem privaten Git-Repo und im Home-Verzeichnis steht nur noch ein Symlink darauf. Für die Programme ändert sich nichts, sie lesen die Datei wie immer, aber jede Änderung ist versioniert und ein neuer Mac ist mit einem Clone und einem Script wieder da, wo er sein soll. Dazu ein Brewfile, dann installiert sich auch der ganze Homebrew-Kram von selbst.</p>
+
+<p>Wichtig dabei nur, dass keine Schlüssel mit reinrutschen. SSH-Keys und Tokens bleiben draußen, die kommen aus 1Password.</p>
+
+<p>Melde dich, wenn was davon hakt oder du die Hammerspoon-Config willst.</p>
+
+</div>
+<!-- /mail-body — Ende des kopierten Bereichs -->
+
+</div>
+</body>
+</html>
