@@ -4,9 +4,9 @@
 mit Tab-Vervollständigung über alle Projekte.
 
 ```bash
-claude wannenwetsch     # → cd ~/Sites/wannenwetsch, dann claude
-claude wannen           # Teiltreffer, eindeutig → dasselbe
-claude <tab>            # listet alle Projekte
+claude kundenprojekt     # → cd ~/Sites/kundenprojekt, dann claude
+claude kunden            # Teiltreffer, eindeutig → dasselbe
+claude <tab>             # listet alle Projekte
 ```
 
 Statt `cd ~/Sites/irgendwas/tief/verschachtelt && claude` reicht der Projektname.
